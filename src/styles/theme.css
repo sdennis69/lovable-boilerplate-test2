@@ -1,0 +1,57 @@
+/* ============================================================
+   BRAND THEME — THE ONLY FILE YOU EDIT TO REBRAND A CLIENT SITE
+   ============================================================
+   All colors are HSL triplets (H S% L%) WITHOUT the hsl() wrapper,
+   so Tailwind can apply opacity modifiers like bg-brand/50.
+
+   Workflow for a new client:
+   1. Get their primary + accent brand hex colors.
+   2. Convert to HSL (e.g. https://hslpicker.com).
+   3. Replace the values below. Done — every button, link,
+      heading and hover state updates instantly.
+   ============================================================ */
+
+:root {
+  /* ---- Core brand palette (swap these per client) ---- */
+  --brand: 222 74% 45%;              /* primary brand color */
+  --brand-foreground: 0 0% 100%;     /* text on top of brand color */
+  --brand-muted: 222 74% 92%;        /* light tint for backgrounds/badges */
+
+  --accent: 32 95% 52%;              /* secondary / CTA accent */
+  --accent-foreground: 0 0% 100%;
+
+  /* ---- Neutral scale ---- */
+  --background: 0 0% 100%;
+  --foreground: 224 20% 12%;
+
+  --surface: 220 20% 97%;            /* cards, section backgrounds */
+  --surface-foreground: 224 20% 12%;
+
+  --muted: 220 14% 92%;
+  --muted-foreground: 220 9% 42%;
+
+  --border: 220 13% 88%;
+
+  /* ---- Semantic ---- */
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --success: 152 60% 38%;
+  --success-foreground: 0 0% 100%;
+
+  /* ---- Typography & shape ---- */
+  --font-heading: "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --radius: 0.5rem;
+}
+
+/* Optional dark mode override — enable by adding class="dark" to <html> */
+.dark {
+  --background: 224 25% 8%;
+  --foreground: 220 15% 95%;
+  --surface: 224 22% 12%;
+  --surface-foreground: 220 15% 95%;
+  --muted: 224 15% 18%;
+  --muted-foreground: 220 10% 65%;
+  --border: 224 15% 22%;
+  --brand-muted: 222 40% 20%;
+}

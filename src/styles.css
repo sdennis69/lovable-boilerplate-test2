@@ -1,0 +1,160 @@
+/* Tailwind CSS v4 entry — brand tokens live in src/styles/theme.css.
+   TO REBRAND A CLIENT SITE, EDIT ONLY src/styles/theme.css. */
+@import './styles/theme.css';
+@import 'tailwindcss';
+
+/* Map brand CSS variables to Tailwind v4 theme tokens.
+   Utilities like bg-brand, text-accent, border-border resolve through
+   these — components never hard-code colors. */
+@theme inline {
+  --color-brand: hsl(var(--brand));
+  --color-brand-foreground: hsl(var(--brand-foreground));
+  --color-brand-muted: hsl(var(--brand-muted));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-surface: hsl(var(--surface));
+  --color-surface-foreground: hsl(var(--surface-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --radius-DEFAULT: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.5);
+  --radius-sm: calc(var(--radius) * 0.5);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: hsl(var(--border));
+  }
+  html,
+  body {
+    min-height: 100%;
+  }
+  body {
+    margin: 0;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* ---- Reusable component utilities (consistent across client builds) ---- */
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 0;
+  border-radius: var(--radius);
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  &:focus-visible {
+    outline: 2px solid hsl(var(--brand));
+    outline-offset: 2px;
+  }
+}
+
+@utility btn-primary {
+  @apply btn;
+  background-color: hsl(var(--brand));
+  color: hsl(var(--brand-foreground));
+  &:hover {
+    background-color: hsl(var(--brand) / 0.9);
+    color: hsl(var(--brand-foreground));
+  }
+}
+
+@utility btn-accent {
+  @apply btn;
+  background-color: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+  &:hover {
+    background-color: hsl(var(--accent) / 0.9);
+    color: hsl(var(--accent-foreground));
+  }
+}
+
+@utility btn-outline {
+  @apply btn;
+  border: 1px solid hsl(var(--border));
+  background-color: transparent;
+  color: hsl(var(--foreground));
+  &:hover {
+    background-color: hsl(var(--muted));
+    color: hsl(var(--foreground));
+  }
+}
+
+@utility card {
+  border-radius: calc(var(--radius) * 1.5);
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--surface));
+  color: hsl(var(--surface-foreground));
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+@utility input {
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  &::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+  &:focus {
+    outline: 2px solid hsl(var(--brand));
+    outline-offset: 0;
+    border-color: transparent;
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1rem;
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 2rem;
+  }
+}
